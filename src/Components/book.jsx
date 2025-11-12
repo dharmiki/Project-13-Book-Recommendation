@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 function Books() {
   const [query, setQuery] = useState("");
   const [books, setBooks] = useState([]);
-  const [selectedBook, setSelectedBook] = useState(null); // For modal
+  const [selectedBook, setSelectedBook] = useState(null); 
 
   // Fetch default books when page loads
   useEffect(() => {
@@ -29,7 +29,6 @@ function Books() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 font-sans">
-      {/* Header */}
       <header className="bg-white shadow-md py-6 mb-10">
         <h1 className="text-4xl font-bold text-center text-blue-600 tracking-wide">
           📚 Book Finder
@@ -39,7 +38,7 @@ function Books() {
         </p>
       </header>
 
-      {/* Search Bar */}
+      
       <div className="flex justify-center mb-10">
         <div className="flex w-full max-w-md bg-white rounded-full shadow-md overflow-hidden">
           <input
@@ -58,7 +57,7 @@ function Books() {
         </div>
       </div>
 
-      {/* Book Grid */}
+     
       <main className="px-6 md:px-12 lg:px-20">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
           {books.map((book) => {
@@ -101,11 +100,11 @@ function Books() {
         </div>
       </main>
 
-      {/* Modal */}
+     
       {selectedBook && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 p-4">
           <div className="bg-white rounded-2xl shadow-lg max-w-lg w-full relative overflow-y-auto max-h-[90vh]">
-            {/* Close button */}
+          
             <button
               className="absolute top-3 right-3 text-gray-600 hover:text-gray-900 text-xl font-bold"
               onClick={() => setSelectedBook(null)}
@@ -159,7 +158,7 @@ function Books() {
         </div>
       )}
 
-      {/* Footer */}
+      
       <footer className="mt-16 py-6 text-center text-gray-400 text-sm">
         © {new Date().getFullYear()} Book Finder — Powered by Google Books API
       </footer>
